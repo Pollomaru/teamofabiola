@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diario de amor · 19/12/26</title>
+<title>Para mi amol</title>
 <link rel="icon" href="data:image/svg+xml;base64,77u/PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzAyYjI0IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIgNFE3IDMgMTIgNlExNyAzIDIyIDRWMjBRMTcgMTkgMTIgMjJRNyAxOSAyIDIwWk0xMiA2VjIyTTUgNlYxN00xOSA2VjE3Ii8+PC9zdmc+DQo=">
 <style>*{box-sizing:border-box}
 body{margin:0;height:100dvh;display:grid;grid-template-rows:1fr clamp(70px,12vh,115px);color:#292722;background:linear-gradient(122deg,#c1b7a77a,transparent 35%,#fff9ee42 69%,#afa39266),#ebe5db;overflow:hidden;font:15px Arial,sans-serif}
@@ -28,7 +28,8 @@ main{position:relative;display:grid;place-items:center;perspective:2100px;min-he
 main{cursor:grab;touch-action:none;user-select:none}
 #orbit{height:min(90cqh,125cqw);aspect-ratio:.72;transform-style:preserve-3d}
 #book{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:translateZ(-10px);container-type:inline-size}
-#book.opened{transform:scale(var(--scale)) translateX(var(--offset)) translateZ(-10px)}
+#book.opened{transform:scale(var(--scale)) translateX(50%) translateZ(-10px)}
+#layout{display:none}
 .binding,.leaf,.face,#paper,.lining{position:absolute;inset:0;border-radius:1.6cqw 4cqw 4cqw 1.6cqw}
 .binding{background:linear-gradient(95deg,#161616,#373737 2%,#121212 6%,#282828 7%,#1b1b1b 54%,#101010);box-shadow:inset 0 1px 2px #ffffff60,0 2px 1px #060606,0 6px 6px #281c1077,0 20px 30px #34261355,0 38px 60px #49352138}
 .lining:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.28;mix-blend-mode:overlay;pointer-events:none}
@@ -84,16 +85,31 @@ article time{display:block;text-align:right;font:6.8cqw Allura,cursive;color:#96
 .back .recuerdo{float:left;margin:3cqw 3cqw 1cqw 0;transform:rotate(-10deg)}
 article p:last-child em{display:block;margin-top:.7em}
 @media(max-aspect-ratio:1/1){
-  body{grid-template-rows:min(148vw,calc(100dvh - 86px - env(safe-area-inset-bottom))) auto;align-content:center}
+  body{grid-template-rows:1fr auto}
   footer{padding:16px 0 calc(16px + env(safe-area-inset-bottom));gap:10px}
   nav{gap:5px}
-  #count{min-width:64px}
-  #center{padding:0 12px}
-  #orbit:has(.opened){height:min(92cqh,131cqw)}
-  #book.opened .edge,#book.opened #paper,#book.opened>.binding{visibility:hidden}
-  #book.opened .sheet .face:not([inert]){box-shadow:0 2px 3px #48233244,0 8px 24px #41271930}
-  #book.opened .face[inert]{visibility:hidden}
-  #book.opened .lining{visibility:hidden}
+  #count{min-width:66px;font-size:14px}
+  #center{padding:0 10px}
+  #layout{display:flex;margin-left:4px}
+  #layout[aria-pressed=true]{background:#681e32;color:white}
+  #layout[aria-pressed=true] path{display:none}
+  #orbit{height:min(90cqh,119cqw)}
+  #book.focused{transform:translateX(0);transform-style:flat;perspective:1800px;perspective-origin:0 50%}
+  #book.focused.opened{transform:translateX(50%)}
+  .focused .leaf{z-index:var(--order)}
+  .opening .focused #cover{z-index:31}
+  .focused.opened .leaf.turning{z-index:30}
+  .focused #paper{z-index:1}
+  .focused .edge{display:none}
+
+}
+@media(max-width:360px){
+  #center svg{display:none}
+  footer,nav{gap:3px}
+}
+@media(pointer:coarse),(max-width:600px){
+  main{overflow:clip}
+  footer{touch-action:manipulation}
 }
 @media(max-height:500px) and (orientation:landscape){
   body{grid-template-rows:1fr 58px}
@@ -110,12 +126,16 @@ article p:last-child em{display:block;margin-top:.7em}
 article.medio{line-height:1.50}
 article.breve{font-size:4.12cqw;line-height:1.55}
 article.breve p+p,article.breve .recuerdo+p{margin-top:1.15em}
-article.medio{line-height:1.50}
-article.breve{font-size:4.12cqw;line-height:1.55}
-article.breve p+p,article.breve .recuerdo+p{margin-top:1.15em}
 
 /* Ilustración de https://www.peanuts.com/about/snoopy */
 .adorno .snoopy{width:auto;aspect-ratio:3/4;object-view-box:inset(34% 27% 2%);object-fit:contain;mix-blend-mode:multiply}
+
+@media (prefers-reduced-motion:no-preference){
+  #orbit{--glide:.82s cubic-bezier(.42,0,.22,1)}
+  #orbit.opening{--glide:1.15s cubic-bezier(.4,0,.22,1)}
+  #orbit.tracking,#orbit #book,#orbit .leaf{transition:transform var(--glide)}
+  #orbit.opening #cover{transition:transform 1.2s cubic-bezier(.45,.04,.2,1)}
+}
 </style>
 
 </head>
@@ -136,6 +156,7 @@ article.breve p+p,article.breve .recuerdo+p{margin-top:1.15em}
 <button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
 <span id="count" aria-live="polite"></span>
 <button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+<button id="layout" aria-label="Ver dos páginas" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg></button>
 </nav>
 <button id="center" title="Restablecer posición y zoom"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Centrar</button>
 </footer>
@@ -252,8 +273,10 @@ article.breve p+p,article.breve .recuerdo+p{margin-top:1.15em}
 </template>
 <script>const $ = id => document.getElementById(id);
 const book = $('book');
-const total = 24;
-let page = 0;
+const mobile=matchMedia('(pointer: coarse), (max-width: 600px)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let page=0;
+let autoOpen;
 const scene=book.parentElement.parentElement;
 const orbit=$('orbit');
 const edges={};
@@ -266,17 +289,22 @@ for(const side of ['spine','fore','top','bottom','leftFore','leftTop','leftBotto
 const leaves = [$('cover')];
 const faces = [];
 const entries = [...$('carta').content.children];
-const single = matchMedia('(max-aspect-ratio: 1/1)');
+const total=entries.length;
+const portrait=matchMedia('(max-aspect-ratio: 1/1)');
+let focused=portrait.matches;
+let turningLeaf=null;
+
 
 for(let i=0;i<total/2;i++){
   const leaf=document.createElement('div');
   leaf.className='leaf sheet';
   for(const side of ['','back']){
     const n=faces.length+1;
+    if(n>total)break;
     const face=document.createElement('div');
     face.className='face '+side;
     face.innerHTML=`<small>${n}</small>`;
-    if(entries[n-1]) face.prepend(entries[n-1]);
+    face.prepend(entries[n-1]);
     faces.push(face);
     leaf.append(face);
   }
@@ -285,10 +313,10 @@ for(let i=0;i<total/2;i++){
 }
 
 function render(){
-  const scale=single.matches?1:Math.min(1,innerWidth/(book.offsetWidth*2.2));
-  book.style.setProperty('--offset',single.matches?(page%2?'0%':'100%'):'50%');
-  book.style.setProperty('--scale',scale);
+  focused=portrait.matches && $('layout').ariaPressed!=='true';
+  book.classList.toggle('focused',focused);
   book.classList.toggle('opened',page>0);
+  book.style.setProperty('--scale',Math.min(1,innerWidth/(book.offsetWidth*2.12)));
   const depth=page?19-Math.floor(page/2):20;
   edges.spine.style.width=(page?7:20)+'px';
   edges.fore.style.width=edges.top.style.height=edges.bottom.style.height=depth+'px';
@@ -297,25 +325,49 @@ function render(){
   const spread=Math.floor(page/2);
   leaves.forEach((leaf,i)=>{
     const turned=page>0 && i<=spread;
+    leaf.style.setProperty('--order',turned?i+2:leaves.length-i+1);
     leaf.style.setProperty('--z',(turned?i:leaves.length-i)+7+'px');
     leaf.classList.toggle('turned',turned);
   });
   faces.forEach((face,i)=>{
-    face.inert=!page || (single.matches?i+1!==page:Math.floor((i+1)/2)!==spread);
+    face.inert=!page || (focused?i+1!==page:Math.floor((i+1)/2)!==spread);
   });
   $('front').inert=!!page;
   $('open').hidden=!!page;
   document.querySelector('nav').hidden=!page;
-  $('count').textContent=(single.matches||!spread||page===total?page:spread*2+'–'+(spread*2+1))+' / '+total;
-  $('next').disabled=page===total;
+  $('count').textContent=(focused||!spread?page:spread*2+'–'+Math.min(total,spread*2+1))+' / '+total;
+  $('next').disabled=focused?page===total:spread*2+1>=total;
 }
+
 let audio;
-function turn(target){
+function turn(target,automatic=false){
   if(target===page||target<0||target>total)return;
-  if(!page||!target)resetView(!!target);
+  clearTimeout(autoOpen);
+  const before=Math.floor(page/2),after=Math.floor(target/2);
+  const cover=!page || !target;
+  const turning=before!==after || cover;
+  const follow=focused && page && target;
+  turningLeaf?.classList.remove('turning');
+  turningLeaf=follow && turning ? leaves[Math.max(before,after)] : null;
+  turningLeaf?.classList.add('turning');
+  orbit.classList.toggle('opening',cover);
   page=target;
   render();
-  if(window.AudioContext){
+  if(cover){
+    resetView(!!target,true);
+    if(focused && !reduced.matches){
+      orbit.animate([{scale:1},{scale:.82,offset:.46},{scale:1}],
+        {duration:1200,easing:'ease-in-out'});
+    }
+  }
+  if(follow){
+    // La cámara cambia de lado en cada paso. La hoja gira solo al cambiar de pliego.
+    orbit.classList.add('tracking');
+    panX=0;
+    panY=Math.max(0,(orbit.offsetHeight*zoom-scene.clientHeight)/2);
+    drawView();
+  }
+  if(!automatic && turning && window.AudioContext){
     audio ||= new AudioContext();
     const buffer=audio.createBuffer(1,audio.sampleRate*.32,audio.sampleRate);
     const data=buffer.getChannelData(0);
@@ -331,7 +383,7 @@ function turn(target){
   }
 }
 function step(delta){
-  if(!page||single.matches)turn(page+delta);
+  if(!page||focused)turn(page+delta);
   else {
     const target=(Math.floor(page/2)+delta)*2;
     turn(target===0?1:Math.max(0,target));
@@ -341,12 +393,33 @@ $('front').onclick=event=>{if(!event.detail)turn(1);};
 $('open').onclick=()=>turn(1);
 $('prev').onclick=()=>step(-1);
 $('next').onclick=()=>step(1);
+// Tras un arrastre algunos navegadores omiten el primer clic táctil.
+document.querySelector('footer').addEventListener('touchend',event=>{
+  const button=event.target.closest('button');
+  if(!button || event.touches.length || !event.cancelable)return;
+  const {clientX,clientY}=event.changedTouches[0];
+  if(!button.contains(document.elementFromPoint(clientX,clientY)))return;
+  event.preventDefault();
+  button.click();
+},{passive:false});
+$('layout').onclick=()=>{
+  const spread=$('layout').ariaPressed!=='true';
+  $('layout').ariaPressed=String(spread);
+  $('layout').ariaLabel=spread?'Ver una página':'Ver dos páginas';
+  render();
+  resetView();
+};
 document.addEventListener('keydown',event=>{
   if(event.key==='ArrowRight')step(1);
   if(event.key==='ArrowLeft')$('prev').click();
   if(event.key==='Escape')turn(0);
 });
-window.addEventListener('resize',render);
+window.addEventListener('resize',()=>{
+  const previous=focused;
+  render();
+  if(previous!==focused)resetView();
+  else drawView();
+});
 render();
 
 let drag=null;
@@ -354,10 +427,17 @@ let rotation;
 let zoom;
 let targetZoom, zoomFrame;
 let panX,panY;
-function drawView(){
-  orbit.style.transform=`translate(${panX}px,${panY}px) scale(${zoom}) ${rotation}`;
+function pageOffset(){
+  if(!focused || !page)return 0;
+  // Mantener visible el margen de la página contigua al leer sin ampliar.
+  const inset=Math.max(0,1-zoom*.86);
+  return (page%2?-1:1)*orbit.offsetWidth*(zoom-inset)/2;
 }
-function resetView(reading=!!page){
+function drawView(){
+  orbit.style.transform=`translate(${panX+pageOffset()}px,${panY}px) scale(${zoom}) ${rotation}`;
+}
+function resetView(reading=!!page,smooth=false){
+  orbit.classList.toggle('tracking',smooth);
   rotation=reading?new DOMMatrix():new DOMMatrix().rotateAxisAngle(0,0,1,-6).rotateAxisAngle(1,0,0,13).rotateAxisAngle(0,1,0,-14);
   cancelAnimationFrame(zoomFrame);
   zoomFrame=0;
@@ -367,6 +447,10 @@ function resetView(reading=!!page){
 }
 $('center').onclick=()=>resetView();
 resetView();
+if(mobile.matches){
+  if(reduced.matches)turn(1,true);
+  else autoOpen=setTimeout(()=>turn(1,true),550);
+}
 
 let travel=0, lastWheel=0;
 function animateZoom(){
@@ -377,6 +461,7 @@ function animateZoom(){
 }
 scene.addEventListener('wheel',event=>{
   if(event.ctrlKey || drag)return;
+  orbit.classList.remove('tracking');
   const units=event.deltaMode===0?1:event.deltaMode===1?32:100;
   const delta=(Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY)*units;
   if(!delta)return;
@@ -397,29 +482,44 @@ scene.addEventListener('wheel',event=>{
   }
 },{passive:false});
 
-// En pantalla táctil, deslizar pasa hojas y dos dedos controlan el zoom.
+// El punto del papel entre los dedos acompaña al centro del gesto.
 const touches=new Map();
 let pinch;
-function touchDistance(){
+function gesture(){
   const [a,b]=touches.values();
-  return Math.hypot(a.x-b.x,a.y-b.y);
+  const bounds=scene.getBoundingClientRect();
+  return {
+    x:(a.x+b.x-bounds.left-bounds.right)/2,
+    y:(a.y+b.y-bounds.top-bounds.bottom)/2,
+    distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))
+  };
+}
+function startPinch(){
+  const {x,y,distance}=gesture();
+  pinch={x:(x-panX-pageOffset())/zoom,y:(y-panY)/zoom,distance,zoom};
 }
 scene.addEventListener('pointerdown',event=>{
+  clearTimeout(autoOpen);
+  orbit.classList.remove('tracking');
   if(event.pointerType==='touch'){
+    cancelAnimationFrame(zoomFrame);
+    zoomFrame=0;
+    targetZoom=zoom;
     touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
     scene.setPointerCapture(event.pointerId);
     if(touches.size>1){
       drag=null;
       scene.classList.remove('dragging');
-      if(touches.size===2)pinch={distance:Math.max(1,touchDistance()),zoom};
+      if(touches.size===2)startPinch();
       return;
     }
   }
   if(drag || !event.isPrimary || event.button!==0)return;
   const reading=event.pointerType==='touch' && page>0;
+
   drag={id:event.pointerId,x:event.clientX,y:event.clientY,
-    face:event.target.closest('.face'),pan:event.shiftKey || (reading && zoom>1),
-    swipe:reading && zoom<=1,moved:false};
+    face:event.target.closest('.face'),pan:event.shiftKey || reading,
+    tap:reading && zoom<=1,moved:false};
   scene.setPointerCapture(event.pointerId);
   scene.classList.add('dragging');
   event.preventDefault();
@@ -430,14 +530,15 @@ scene.addEventListener('pointermove',event=>{
   if(touches.has(event.pointerId)){
     touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
     if(touches.size===2 && pinch){
-      zoom=targetZoom=Math.max(1,Math.min(3,pinch.zoom*touchDistance()/pinch.distance));
-      if(zoom===1)panX=panY=0;
+      const {x,y,distance}=gesture();
+      zoom=targetZoom=Math.max(1,Math.min(5,pinch.zoom*distance/pinch.distance));
+      panX=x-pinch.x*zoom-pageOffset();
+      panY=y-pinch.y*zoom;
       drawView();
       return;
     }
   }
   if(drag?.id!==event.pointerId)return;
-  if(drag.swipe)return;
   const dx=event.clientX-drag.x, dy=event.clientY-drag.y;
   const distance=Math.hypot(dx,dy);
   if(!distance || (!drag.moved && distance<4))return;
@@ -455,21 +556,32 @@ scene.addEventListener('pointermove',event=>{
 });
 
 function finishDrag(event){
-  if(touches.delete(event.pointerId) && touches.size<2)pinch=null;
+  if(touches.delete(event.pointerId) && pinch){
+    if(touches.size===2)startPinch();
+    if(touches.size===1){
+      const [[id,point]]=touches;
+      drag={id,...point,pan:true,moved:true};
+      pinch=null;
+    }
+    return;
+  }
   if(drag?.id!==event.pointerId)return;
-  const {face,moved,pan,swipe,x,y}=drag;
+  const {face,moved,pan,tap}=drag;
   drag=null;
   scene.classList.remove('dragging');
-  if(swipe && event.type==='pointerup'){
-    const dx=event.clientX-x,dy=event.clientY-y;
-    if(Math.abs(dx)>36 && Math.abs(dx)>Math.abs(dy)*1.3){
-      step(dx<0?1:-1);
-      return;
+  // Si se cruzó el lomo a mano, continuar desde la página que se está leyendo.
+  if(focused && page>1 && pan && moved){
+    const offset=panX+pageOffset();
+    const visible=Math.floor(page/2)*2+(offset<0?1:0);
+    if(visible!==page && visible<=total){
+      page=visible;
+      panX=offset-pageOffset();
+      render();
+      drawView();
     }
-    if(Math.hypot(dx,dy)>12)return;
   }
-  if(event.type==='pointerup' && face && !moved && !pan){
-    step(!single.matches && face.classList.contains('back')?-1:1);
+  if(event.type==='pointerup' && face && !moved && (!pan||tap)){
+    step(focused?(event.clientX<innerWidth*.32?-1:1):(face.classList.contains('back')?-1:1));
   }
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture']){
